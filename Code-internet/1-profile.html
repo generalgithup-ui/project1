@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile Form</title>
+
+    <!-- ភ្ជាប់ទៅកាន់ CSS -->
+    <link rel="stylesheet" href="./css/1-profile.css">
+</head>
+
+<body>
+
+    <!-- ប្រអប់ Profile -->
+    <div class="profile-card">
+
+        <!-- រូប Profile -->
+        <div class="profile-image">
+            <img 
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmmy9zN-EAn_r0jOm84edG1XOYmYTtIMnONj-eGqHKiZATXJxGK4j0fgD9LNbW5FnDTEVv-C8ch2Stm6BK16yhGNmVgewWuDNDgMNv-mD2mw&s=10"
+                alt="Profile Picture"
+            >
+        </div>
+
+        <!-- ចំណងជើង -->
+        <div class="profile-title">
+            <h2>My Profile</h2>
+            <p>បំពេញព័ត៌មានរបស់អ្នក</p>
+        </div>
+
+        <!-- Form -->
+        <form>
+
+            <!-- បំពេញឈ្មោះ -->
+            <div class="form-group">
+                <label for="name">ឈ្មោះ</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="បញ្ចូលឈ្មោះ"
+                >
+            </div>
+
+            <!-- បំពេញលេខទូរសព្ទ -->
+            <div class="form-group">
+                <label for="phone">លេខទូរសព្ទ</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="បញ្ចូលលេខទូរសព្ទ"
+                >
+            </div>
+
+            <!-- បំពេញលេខកូដ -->
+            <div class="form-group">
+                <label for="code">លេខកូដ</label>
+
+                <input
+                    type="text"
+                    id="code"
+                    placeholder="បញ្ចូលលេខកូដ"
+                >
+            </div>
+
+            <!-- Button រក្សាទុក -->
+            <button type="submit" class="btn">
+                Save Profile
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

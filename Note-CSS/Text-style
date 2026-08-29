@@ -1,0 +1,39 @@
+1/ index1
+
+color : red, blue, gray... ពណ៍អក្សរ
+font-family :....   ប្រភេទអក្សរ
+font-size: 20px    កំណត់ទំហំអក្សរ
+font-weight:bold;  អក្សរដិត
+font-style: italic;  ប្តូរអក្សរអោយទៅជាទ្រេត
+text-align:center,left,right រំកិលអក្សរទៅឆ្វេង ស្តាំ កណ្តាល
+text-decoration: underline,overline,none;  មានបន្ទាត់ពីក្រោមអក្សរ/ ពីលើអក្សរ/ និងគ្មាន
+text-shadow: 2px 3px 4px red; កំណត់ស្រមោលអក្សរ
+letter-spacing:4px;  ធ្វើឲអក្សរឃ្លាតៗពីគ្នាៗទៅមុខ
+line-height : 40px; គម្លាតជួរអក្សរលើក្រោម
+
+2/ index2
+
+ . សម្រាប់ title
+ # សម្រាប់ id
+<section>statement</section>
+<title>statement</title>
+<p>statement<p>
+<span>statement</span>
+<div>statement</div>
+
+
+
+
+ width : px or %   ប្រវែងទទឹង
+ height : px or %  ប្រវែងកំពស់
+ border : px   កំណត់ស៊ុមជុំវិញ
+ margin : px  ចន្លោះខាងក្រៅelement
+ margin-top   :   កំណត់ចន្លោះខាងលើ
+ margin-right :   កំណត់ចន្លោះខាងស្តាំ
+ margin-left  :   កំណត់ចន្លោះខាងឆ្វេង
+ margin-bottom :  កំណត់ចន្លោះខាងក្រោម
+
+
+
+
+

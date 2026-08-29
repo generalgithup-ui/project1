@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D Volleyball Game</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #1a1a2e;
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    #game-container {
+      position: relative;
+      width: 800px;
+      height: 450px;
+      border: 4px solid #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    canvas {
+      background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 70%, #d2b48c 70%, #c2a47c 100%);
+      display: block;
+    }
+    .instructions {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #ccc;
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>2D Slime Volleyball</h1>
+  
+  <div id="game-container">
+    <canvas id="gameCanvas" width="800" height="450"></canvas>
+  </div>
+
+  <div class="instructions">
+    <p><strong>Controls:</strong> Left / Right Arrows to Move | Up Arrow to Jump</p>
+    <p>First to score 5 points wins!</p>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const WIDTH = canvas.width;
+    const HEIGHT = canvas.height;
+    const GROUND_Y = 315;
+
+    // Game state
+    let scoreP1 = 0;
+    let scoreP2 = 0;
+    const WINNING_SCORE = 5;
+    let gameOver = false;
+    let winnerText = "";
+
+    // Input state
+    const keys = {};
+
+    window.addEventListener('keydown', (e) => { keys[e.code] = true; });
+    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+    // Player Class (Slime representation)
+    class Player {
+      constructor(x, color, isAI = false) {
+        this.startX = x;
+        this.x = x;
+        this.y = GROUND_Y;
+        this.radius = 40;
+        this.color = color;
+        this.vx = 0;
+        this.vy = 0;
+        this.speed = 10;
+        this.jumpPower = -12;
+        this.isGrounded = true;
+        this.isAI = isAI;
+      }
+
+      reset() {
+        this.x = this.startX;
+        this.y = GROUND_Y;
+        this.vx = 0;
+        this.vy = 0;
+        this.isGrounded = true;
+      }
+
+      update(ball, net) {
+        if (this.isAI) {
+          this.updateAI(ball);
+        }
+
+        // Apply physics
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (!this.isGrounded) {
+          this.vy += 0.6; // Gravity
+        }
+
+        // Floor collision
+        if (this.y >= GROUND_Y) {
+          this.y = GROUND_Y;
+          this.vy = 0;
+          this.isGrounded = true;
+        }
+
+        // Boundaries
+        if (this.startX < WIDTH / 2) {
+          // Player 1 bounds
+          if (this.x - this.radius < 0) this.x = this.radius;
+          if (this.x + this.radius > net.x - net.width / 2) this.x = net.x - net.width / 2 - this.radius;
+        } else {
+          // Player 2 / AI bounds
+          if (this.x - this.radius < net.x + net.width / 2) this.x = net.x + net.width / 2 + this.radius;
+          if (this.x + this.radius > WIDTH) this.x = WIDTH - this.radius;
+        }
+      }
+
+      updateAI(ball) {
+        // Simple AI tracking logic
+        const targetX = ball.x;
+        if (ball.x > WIDTH / 2) {
+          if (this.x < targetX - 10) this.vx = this.speed * 0.7;
+          else if (this.x > targetX + 10) this.vx = -this.speed * 0.7;
+          else this.vx = 0;
+
+          // AI Jump if ball is close and low enough
+          if (ball.x > WIDTH / 2 && ball.y < GROUND_Y - 50 && Math.abs(ball.x - this.x) < 50 && this.isGrounded) {
+            this.vy = this.jumpPower;
+            this.isGrounded = false;
+          }
+        } else {
+          // Return to home position on opponent turn
+          if (this.x < 600) this.vx = this.speed * 0.5;
+          else if (this.x > 620) this.vx = -this.speed * 0.5;
+          else this.vx = 0;
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, Math.PI, 0, false);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#333';
+        ctx.stroke();
+
+        // Eye
+        const eyeOffsetX = this.startX < WIDTH / 2 ? 15 : -15;
+        ctx.beginPath();
+        ctx.arc(this.x + eyeOffsetX, this.y - 20, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(this.x + eyeOffsetX + (this.startX < WIDTH / 2 ? 2 : -2), this.y - 20, 3, 0, Math.PI * 2);
+        ctx.fillStyle = '#000';
+        ctx.fill();
+      }
+    }
+
+    // Ball Class
+    class Ball {
+      constructor() {
+        this.radius = 16;
+        this.reset(1);
+      }
+
+      reset(servingPlayer) {
+        this.x = servingPlayer === 1 ? 200 : 600;
+        this.y = 150;
+        this.vx = 0;
+        this.vy = 0;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.35; // Gravity
+
+        // Ceiling collision
+        if (this.y - this.radius < 0) {
+          this.y = this.radius;
+          this.vy *= -0.8;
+        }
+
+        // Left and Right walls
+        if (this.x - this.radius < 0) {
+          this.x = this.radius;
+          this.vx *= -0.8;
+        }
+        if (this.x + this.radius > WIDTH) {
+          this.x = WIDTH - this.radius;
+          this.vx *= -0.8;
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFD700';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#333';
+        ctx.stroke();
+
+        // Volleyball lines
+        ctx.beginPath();
+        ctx.moveTo(this.x - this.radius, this.y);
+        ctx.lineTo(this.x + this.radius, this.y);
+        ctx.strokeStyle = '#DAA520';
+        ctx.stroke();
+      }
+    }
+
+    // Net Object
+    const net = {
+      x: WIDTH / 2,
+      y: GROUND_Y - 90,
+      width: 10,
+      height: 90,
+      draw() {
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(this.x - this.width / 2, this.y, this.width, this.height);
+        ctx.strokeStyle = '#333';
+        ctx.strokeRect(this.x - this.width / 2, this.y, this.width, this.height);
+      }
+    };
+
+    // Instantiate objects
+    const p1 = new Player(200, '#FF5722');
+    const p2 = new Player(600, '#4CAF50', true); // Player 2 controlled by AI
+    const ball = new Ball();
+
+    // Collision Detection
+    function handlePlayerBallCollision(player, ball) {
+      const dx = ball.x - player.x;
+      const dy = ball.y - player.y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      if (distance < player.radius + ball.radius && ball.y <= player.y) {
+        // Normal collision vector
+        const nx = dx / distance;
+        const ny = dy / distance;
+
+        // Bounce velocity
+        const speed = 11;
+        ball.vx = nx * speed + player.vx * 0.3;
+        ball.vy = ny * speed + player.vy * 0.3;
+      }
+    }
+
+    function handleNetBallCollision(net, ball) {
+      if (ball.x + ball.radius > net.x - net.width / 2 &&
+          ball.x - ball.radius < net.x + net.width / 2 &&
+          ball.y + ball.radius > net.y) {
+        
+        // Top of net collision
+        if (ball.y < net.y) {
+          ball.vy *= -0.8;
+          ball.y = net.y - ball.radius;
+        } else {
+          // Sides of net collision
+          ball.vx *= -0.8;
+          if (ball.x < net.x) ball.x = net.x - net.width / 2 - ball.radius;
+          else ball.x = net.x + net.width / 2 + ball.radius;
+        }
+      }
+    }
+
+    // Input Handling for P1
+    function handleInputs() {
+      p1.vx = 0;
+      if (keys['ArrowLeft']) p1.vx = -p1.speed;
+      if (keys['ArrowRight']) p1.vx = p1.speed;
+      if (keys['ArrowUp'] && p1.isGrounded) {
+        p1.vy = p1.jumpPower;
+        p1.isGrounded = false;
+      }
+    }
+
+    // Main Game Loop
+    function gameLoop() {
+      ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
+      if (!gameOver) {
+        handleInputs();
+
+        // Updates
+        p1.update(ball, net);
+        p2.update(ball, net);
+        ball.update();
+
+        // Collisions
+        handlePlayerBallCollision(p1, ball);
+        handlePlayerBallCollision(p2, ball);
+        handleNetBallCollision(net, ball);
+
+        // Score Check (Ball touches floor)
+        if (ball.y + ball.radius >= GROUND_Y) {
+          if (ball.x < WIDTH / 2) {
+            scoreP2++;
+            if (scoreP2 >= WINNING_SCORE) {
+              gameOver = true;
+              winnerText = "CPU Wins!";
+            } else {
+              resetRound(1);
+            }
+          } else {
+            scoreP1++;
+            if (scoreP1 >= WINNING_SCORE) {
+              gameOver = true;
+              winnerText = "Player 1 Wins!";
+            } else {
+              resetRound(2);
+            }
+          }
+        }
+      }
+
+      // Drawing
+      net.draw();
+      p1.draw();
+      p2.draw();
+      ball.draw();
+      drawUI();
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    function resetRound(server) {
+      p1.reset();
+      p2.reset();
+      ball.reset(server);
+    }
+
+    function drawUI() {
+      ctx.fillStyle = '#333';
+      ctx.font = '28px sans-serif';
+      ctx.fillText(`P1: ${scoreP1}`, 50, 40);
+      ctx.fillText(`CPU: ${scoreP2}`, WIDTH - 150, 40);
+
+      if (gameOver) {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+        ctx.fillStyle = '#FFF';
+        ctx.font = '48px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(winnerText, WIDTH / 2, HEIGHT / 2 - 20);
+
+        ctx.font = '20px sans-serif';
+        ctx.fillText('Refresh page to play again', WIDTH / 2, HEIGHT / 2 + 30);
+        ctx.textAlign = 'start';
+      }
+    }
+
+    // Start Loop
+    gameLoop();
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+1/ Demo1
+Tag
+<p></p>   អក្សរតូចសរសេរទូទៅ
+<h1>Statement</h1> អក្សរធំបំផុត
+<h2>Statement</h2> អក្សរតូចជាងh1
+<h3>Statement</h3> អក្សរតូចជាងh2
+<h4>Statement</h4> អក្សរតូចជាងh3
+<h5>Statement</h5> អក្សរតូចជាងh4
+<h6>Statement</h6> អក្សរតូចបំផុត
+<span></span>  អក្សរដូច <p></p> ដែរ​​ តូចធម្មតាសរសេរទូទៅ
+
+<br>      ចុះបន្ទាត់
+<hr>      ខណ្ឌ័បន្ទាត់ពីក្រោម 
+<b></b>   អក្សរដិត​ 
+<i></i> = <em></em>  អក្សរទ្រេត
+<mark></mark> ហាយឡាយពណ៍
+<u></u> = <strong></strong>   អក្សរមានបន្ទាត់ពីក្រោម
+<del></del>  បន្ទាត់ឆូតអក្សរ ដូចលុបចឹង​  
+<big></big>      អក្សរធំ នៅខាងចុង
+<small></small>  អក្សរតូចនៅ ខាងចុង
+<center></center>  ដាក់អក្សរអោយនៅចំកណ្តាល
+<sub></sub>  អក្សរធ្លាក់មកក្រោម ក្លាយជាតូច  Ex, H2O= ទឹក 
+<sup></sup>  អក្សរឡើងទៅលើ ហៅថា Ex, xការ៉េ
+<address></address>   ទីតាំង អក្សរវាទ្រេត
+<cite></cite>   អក្សរទ្រេតចំណងជើង
+<q></q>   ធ្មេញកណ្តុល Ex, "Sok Savan"
+<pre></pre>  រក្សាទុកចន្លោះ Space និងការចុះបន្ទាត់
+h$*6  នោះបានh1-h6 យ៉ាងលឿន
+ចង់ខមិនចុច  Ctrl+/ ឬវាយចុចហ្មងគឺចុច <!-- Comment -->
+ចង់ពង្រីកអេក្រង់​ ក្នុងVScode នេះ ចុច Ctrl បូកជាមួយសញ្ញា +
+ចង់ពង្រួមឲតូចអេក្រង់ ក្នុងVScode នេះ ចុច Ctrl បូកជាមួយសញ្ញា -
+វាយម្តងបាន៦ជួរ គួរចុច Alt+Shift+D រួចមក​ចុចយកប្លោះដែលត្រូវសរសេរដូចខាងលើម្តង១ៗ
+ចង់់គប់ពីលឿន​ គ្រាន់ឈរបន្ទាត់ដែលត្រូវគប់ពី​នោះ រួចចុច Alt+Shift បន្ទាត់ចុច Down(សញ្ញាព្រួញចុះក្រោមនុង)
+ចង់ឲអត្តបទវាចុះស្មើគ្នាងាយមើល មិនវែងពេកចុច Alt+Z
+
+
+
+2/ Demo2
+<a href="ដាក់លីង​ចូល" target="_blank">ឈ្មោះលីង ដាក់អ្វីក៏បាន</a>
+<a href="លីងfile">ឈ្មោះ</a>
+target="_blank" → បើចុច Link នោះ វានឹងបើក demo1.html នៅ Tab ថ្មី
+<img style="width: 100px;" src="link image <ទៅគប់ពីលីង address image>" alt="no">
+<img src="ដាក់រូបភាពដែលមានស្រាប់" alt="no">
+
+
+
+3/ demo3
+<p align="letf center right">Statement</p>   រំកិលអក្សរអោយទៅឆ្វេងបំផុត កណ្តាល និង ស្តាំបំផុត
+<marquee behavior="" direction="left right up down"></marquee> មានចលនាហោះទៅហោះមក
+
+
+
+4/ demo4
+វិឌីអូ
+<video src="" width="កំពស់"​ controls>
+    <source src="លីងវិឌីអូ ឬ​ វិឌីអូក្នុងFile">
+</video>
+សម្លេង
+<audio src="" controls>
+    <source src="Sound audio">
+</audio>

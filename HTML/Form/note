@@ -1,0 +1,19 @@
+label តំណាងឲឈ្មោះនៅពីមុខប្រអប់
+<input type="email"> បំពេញ Email
+<label>Address</label>  ឈ្មោះនៅពីមុខប្រអប់
+<textarea rows="2" cols="40"></textarea>  rowsប្រអប់ជួរដេក២បន្លោះ  cols ប្រវែងប្រអប់វែង៤០
+<input type="checkbox"> I agree  ជាប្រអប់គ្រីស checkbox
+<!--ក្រោមនេះជា ជម្រើស  -->
+        <select>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Other</option>
+        </select>
+         
+        នេះគឺជាការ ជ្រើសយកមួយ
+         <select id="role">
+            <option value="user" selected>user</option>  វានៅលើគេអូតូព្រោះមានseleted
+            <option value="admin">Admin</option>
+            <option value="staff">Staff</option>
+        </select>
+        

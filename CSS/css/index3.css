@@ -1,0 +1,33 @@
+section{
+    text-align: center;
+}
+p{
+    color: red;
+}
+.title{
+    color: rebeccapurple;
+}
+#text{
+    color: blue;
+}
+h3,h4{
+    color: blueviolet;
+}
+div span{
+    color: burlywood;
+}
+div span h5{
+    color: chocolate;
+}
+.card img{
+    width: 200px;
+    height: 100px;
+    /* margin:100px ; */
+    /* margin-top: 40px; */
+    /* margin-bottom: 50px; */
+    /* margin-left: 100px; */
+    margin-right: 200px;
+}
+.input input{
+    border: 3px red;
+}

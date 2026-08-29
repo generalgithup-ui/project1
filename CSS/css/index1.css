@@ -1,0 +1,22 @@
+ h2{
+        color: red;
+        font-size: 40px;
+        font-family: 'Courier New', Courier, monospace; 
+        font-style:italic; 
+        text-align: center;
+        text-decoration: underline;
+        text-shadow: 0px 0px 4px rgb(31, 231, 138);
+        letter-spacing: 7px;
+        line-height: 80px;
+      
+    } 
+    p{
+       color: red;
+       font-weight: bold; 
+    }
+    span h1{
+        color: blue;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        font-size: 80px;
+        text-decoration: underline;
+    }

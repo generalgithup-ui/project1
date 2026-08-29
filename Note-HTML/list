@@ -1,0 +1,13 @@
+
+List មាន៣ ប្រភេទ
+  + Order Lsit            មានលេខ 1 2 3, i ii iii iV, A B C.. នៅពីមុខ text
+  + Unorder List          មានដូចជា សញ្ញា ចុចមូល, សញ្ញាមូលប្រហោងកណ្តាល នៅពីមុខtext 
+  + Definition List       
+  -ol សម្រាប់លេខ
+  + Order List ដើម្បីបង្កើតលេខរៀងបានត្រូវ
+   <ol type="1">  
+     <li>Statement</li>
+     <li>Statement</li>
+     <li>Statement</li>
+   </ol>
+   +Unorder List ដើម្បីបង្កើតចំណុចមូលៗបានត្រូវ
