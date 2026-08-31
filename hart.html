@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floating Hearts Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Khmer OS Siemreap', sans-serif;
+        }
+
+        /* Container for hearts */
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* Individual Heart Styling */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff477e;
+            transform: rotate(-45deg);
+            animation: floatAround 8s infinite linear;
+            opacity: 0.7;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff477e;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: 10px;
+            top: 0;
+        }
+
+        /* Center text styling */
+        .content {
+            z-index: 10;
+            text-align: center;
+            color: #ffffff;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ff758c;
+        }
+
+        .content p {
+            font-size: 1.2rem;
+            color: #ffccd5;
+        }
+
+        /* Keyframes for floating and rotating */
+        @keyframes floatAround {
+            0% {
+                transform: translateY(105vh) translateX(0) rotate(0deg) scale(0.6);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(50vh) translateX(50px) rotate(180deg) scale(1);
+            }
+            80% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(-50px) rotate(360deg) scale(0.6);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Center Message -->
+    <div class="content">
+        <h1>❤️ សេចក្តីស្រឡាញ់ និងភាពស្ងប់ស្ងាត់ ❤️</h1>
+        <p>ផ្ញើជូនអូន ជាពិសេស...</p>
+    </div>
+
+    <!-- Hearts Animation Container -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <script>
+        // JavaScript to dynamically generate multiple hearts
+        const container = document.getElementById('heartsContainer');
+        const heartCount = 30; // Number of hearts on the screen
+
+        // Array of romantic/soft colors for the hearts
+        const colors = ['#ff477e', '#ff758c', '#ff7eb3', '#ffb3c6', '#ff85a1', '#f72585'];
+
+        for (let i = 0; i < heartCount; i++) {
+            createHeart();
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+
+            // Randomize starting positions, sizes, and animation speeds
+            const size = Math.random() * 15 + 10; // Size between 10px and 25px
+            const leftPos = Math.random() * 100; // Random horizontal position (0% to 100%)
+            const animDuration = Math.random() * 6 + 6; // Duration between 6s to 12s
+            const animDelay = Math.random() * 5; // Delay to stagger start times
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+            // Apply styles
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            heart.style.left = `${leftPos}vw`;
+            heart.style.animationDuration = `${animDuration}s`;
+            heart.style.animationDelay = `${animDelay}s`;
+            
+            // Apply color to the heart elements
+            heart.style.backgroundColor = randomColor;
+            
+            // To style pseudo-elements dynamically via JS, we can inject inline variables or handle via box-shadow/filters. 
+            // Instead, a simpler CSS approach handles the pseudo-elements inheriting the background via CSS inheritance trick:
+            heart.style.boxShadow = `0 0 10px ${randomColor}`;
+
+            // Reset animation when it finishes to keep it looping seamlessly
+            heart.addEventListener('animationiteration', () => {
+                heart.style.left = `${Math.random() * 100}vw`;
+            });
+
+            container.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
